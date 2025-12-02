@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f3f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background: white;
+      padding: 30px;
+      width: 320px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fcc;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-box">
+    <h2>Admin Login</h2>
+    <input id="username" type="text" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="msg" style="color:red;"></p>
+  </div>
+
+<script>
+  function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    // YOU CAN CHANGE THIS:
+    const adminUser = "admin";
+    const adminPass = "1234";
+
+    if (user === adminUser && pass === adminPass) {
+      window.location.href = "admin.html";
+    } else {
+      document.getElementById("msg").innerText = "Incorrect login!";
+    }
+  }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef1f5;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      background: #007bff;
+      padding: 15px;
+      color: white;
+      font-size: 20px;
+    }
+    .container {
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 0 8px #ccc;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      background: #ff4b4b;
+      color: white;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    button:hover {
+      background: #c93737;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="navbar">
+  Admin Panel
+</div>
+
+<div class="container">
+  <div class="card">
+    <h3>Messages Received</h3>
+    <p>No backend yet — add database to show real messages.</p>
+  </div>
+
+  <div class="card">
+    <h3>Manage Website</h3>
+    <p>Edit content, sections, and respond to clients later with backend.</p>
+  </div>
+
+  <div class="card">
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<script>
+  function logout() {
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>
